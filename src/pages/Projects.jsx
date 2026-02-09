@@ -1,32 +1,60 @@
 import React from 'react';
-import { Heading } from '../components/ui/Typography';
 import { Link } from 'react-router-dom';
+import { Heading, Text } from '../components/ui/Typography';
+import BrutalistImage from '../components/ui/BrutalistImage';
+import { projectCategories } from '../data/projects';
 import { ArrowRight } from 'lucide-react';
-import { projectsData } from '../data/projects';
 
 const Projects = () => {
     return (
-        <div className="container mx-auto px-6 py-24">
-            <Heading level={1} className="mb-16 border-b-3 border-brutal-black pb-8">Projects</Heading>
+        <div className="pb-0">
+            {/* Page Header */}
+            <section className="px-6 md:px-12 py-16 md:py-24 border-b-3 border-brutal-black">
+                <Text mono className="mb-4 text-brutal-red font-bold text-sm tracking-widest">PORTFOLIO</Text>
+                <Heading level={1}>Our Projects</Heading>
+                <Text className="max-w-2xl text-lg">
+                    From institutional landmarks to intimate private residences,
+                    each project is a dialogue between vision and context.
+                </Text>
+            </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {Object.entries(projectsData).map(([key, category]) => (
+            {/* Category Grid — Asymmetric with images */}
+            <section>
+                {projectCategories.map((category, idx) => (
                     <Link
-                        key={key}
-                        to={`/projects/${key}`}
-                        className="group block border-3 border-brutal-black p-12 hover:bg-brutal-black hover:text-brutal-white transition-all relative overflow-hidden"
+                        key={category.id}
+                        to={`/projects/${category.id}`}
+                        className="group block border-b-3 border-brutal-black"
                     >
-                        <Heading level={2} className="mb-4 relative z-10">{category.title}</Heading>
-                        <div className="flex justify-between items-end relative z-10">
-                            <span className="font-mono text-sm opacity-70">{category.items.length} Projects</span>
-                            <ArrowRight className="opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-[-10px] group-hover:translate-x-0" />
-                        </div>
+                        <div className={`grid grid-cols-1 md:grid-cols-2 ${idx % 2 !== 0 ? 'md:direction-rtl' : ''}`}>
+                            {/* Image side */}
+                            <div className={`${idx % 2 !== 0 ? 'md:order-2' : ''}`}>
+                                <BrutalistImage
+                                    src={category.headerImage || category.projects[0]?.images[0]}
+                                    alt={category.name}
+                                    variant={idx % 3 === 0 ? 'duotone' : 'grayscale'}
+                                    overlay
+                                    aspectRatio="aspect-[3/2]"
+                                    className="border-0 border-b-3 md:border-b-0"
+                                />
+                            </div>
 
-                        {/* Hover decorative element */}
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-brutal-red opacity-0 group-hover:opacity-10 transition-opacity rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                            {/* Text side */}
+                            <div className={`p-8 md:p-16 flex flex-col justify-center ${idx % 2 !== 0 ? 'md:order-1 md:border-r-3' : 'md:border-l-3'} border-brutal-black group-hover:bg-brutal-black group-hover:text-brutal-white transition-colors`}>
+                                <Text mono className="text-brutal-red font-bold text-xs tracking-widest mb-4">
+                                    {String(idx + 1).padStart(2, '0')} / {String(projectCategories.length).padStart(2, '0')}
+                                </Text>
+                                <Heading level={2} className="mb-4">{category.name}</Heading>
+                                <Text className="mb-6 opacity-80">{category.description}</Text>
+                                <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-sm text-brutal-red">
+                                    {category.projects.length} Projects
+                                    <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                                </div>
+                            </div>
+                        </div>
                     </Link>
                 ))}
-            </div>
+            </section>
         </div>
     );
 };
