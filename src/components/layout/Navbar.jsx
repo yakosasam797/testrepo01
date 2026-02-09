@@ -18,19 +18,23 @@ const Navbar = () => {
 
     return (
         <nav className="fixed top-0 left-0 w-full z-50 bg-brutal-white border-b-3 border-brutal-black">
-            <div className="container mx-auto px-4 py-4 flex justify-between items-center relative">
+            <div className="container mx-auto px-4 py-3 flex justify-between items-center relative">
                 {/* Logo */}
-                <Link to="/" className="text-2xl font-display font-black tracking-tighter hover:text-brutal-red transition-colors uppercase">
-                    Fazli Associates
+                <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                    <img
+                        src="https://www.fazliassociates.in/wp-content/uploads/2020/09/fazli-logo.png"
+                        alt="Fazli Associates"
+                        className="h-12 w-auto"
+                    />
                 </Link>
 
                 {/* Desktop Menu */}
-                <div className="hidden lg:flex gap-8">
+                <div className="hidden lg:flex gap-6 items-center">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             to={link.path}
-                            className="font-bold uppercase tracking-wider hover:bg-brutal-black hover:text-brutal-white px-2 py-1 transition-all"
+                            className="font-bold uppercase tracking-wider text-sm hover:bg-brutal-black hover:text-brutal-white px-3 py-2 transition-all border-2 border-transparent hover:border-brutal-black"
                         >
                             {link.name}
                         </Link>
