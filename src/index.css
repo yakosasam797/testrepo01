@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brutal-white text-brutal-black font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-brutal {
+    @apply px-6 py-3 bg-brutal-white border-3 border-brutal-black font-bold uppercase tracking-wider
+    shadow-brutal hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm transition-all active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+  
+  .btn-brutal-black {
+    @apply px-6 py-3 bg-brutal-black text-brutal-white border-3 border-brutal-black font-bold uppercase tracking-wider
+    shadow-brutal hover:bg-brutal-dark-gray transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-brutal-sm active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+  }
+
+  .card-brutal {
+    @apply border-3 border-brutal-black bg-white p-6 shadow-brutal;
+  }
+}
